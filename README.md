@@ -35,11 +35,11 @@ The project includes a custom PCB designed using **KiCad** to organize the elect
 
 ### PCB Layout
 
-![PCB Layout](Images/pcb-layout.png)
+Images/pcb-layout.png
 
 ### 3D PCB Visualization
 
-![3D PCB Model](Images/pcb-3d.png)
+(Images/pcb-3d.png
 
 ## 🧠 System Workflow
 
