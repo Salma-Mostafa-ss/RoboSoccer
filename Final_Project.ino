@@ -1,18 +1,16 @@
 //Speed
-int speed = 150;
+int speed = 100;
 
-//Mode
-bool braking = false;
 // declaration of motor driver pins
 const int ENA = 3; // Front Right PWM
 const int IN1 = 2;
 const int IN2 = 4;
 const int ENB = 5; // Front Left PWM
 const int IN3 = 7;
-const int IN4 = 8;
+const int IN4 = 6;
 // declaration of second motor driver pins
 const int ENA2 = 9; // Rear Right PWM
-const int IN12 = 6;
+const int IN12 = 8;
 const int IN22 = 10;
 const int ENB2 = 11; // Rear Left PWM
 const int IN32 = 12;
@@ -128,78 +126,70 @@ void Kick(){
   speed = current;
   Stop();
 }
-void Speed(char command){
-  if (command >='0' && command <= '9'){
-    command = (command - '0') * 10;
-    speed = map(command, 0, 90, 0, 230);
-  }
-  else if (command == 'q'){
-    speed = 255;
-  }
-}
+
 void ForwardRight(){
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
-  analogWrite(ENA, speed/2);
-  analogWrite(ENB, speed);
+  analogWrite(ENA, 128);
+  analogWrite(ENB, 255);
 
   // Control the second motor driver
   digitalWrite(IN12, HIGH);
   digitalWrite(IN22, LOW);
   digitalWrite(IN32, HIGH);
   digitalWrite(IN42, LOW);
-  analogWrite(ENA2, speed/2);
-  analogWrite(ENB2, speed);
+  analogWrite(ENA2, 128);
+  analogWrite(ENB2, 255);
 }
 void ForwardLeft(){
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
-  analogWrite(ENA, speed);
-  analogWrite(ENB, speed/2);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 128);
 
   // Control the second motor driver
   digitalWrite(IN12, HIGH);
   digitalWrite(IN22, LOW);
   digitalWrite(IN32, HIGH);
   digitalWrite(IN42, LOW);
-  analogWrite(ENA2, speed);
-  analogWrite(ENB2, speed/2);
+  analogWrite(ENA2, 255);
+  analogWrite(ENB2, 128);
 }
 void BackwardRight(){
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
-  analogWrite(ENA, speed/2);
-  analogWrite(ENB, speed);
+  analogWrite(ENA, 128);
+  analogWrite(ENB, 255);
 
   // Control the second motor driver
   digitalWrite(IN12, LOW);
   digitalWrite(IN22, HIGH);
   digitalWrite(IN32, LOW);
   digitalWrite(IN42, HIGH);
-  analogWrite(ENA2, speed/2);
-  analogWrite(ENB2, speed);
+  analogWrite(ENA2, 128);
+  analogWrite(ENB2, 255);
 }
 void BackwardLeft(){
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
-  analogWrite(ENA, speed);
-  analogWrite(ENB, speed/2);
+  analogWrite(ENA, 255);
+  analogWrite(ENB, 128);
 
   // Control the second motor driver
   digitalWrite(IN12, LOW);
   digitalWrite(IN22, HIGH);
   digitalWrite(IN32, LOW);
   digitalWrite(IN42, HIGH);
-  analogWrite(ENA2, speed);
-  analogWrite(ENB2, speed/2);
+  analogWrite(ENA2, 255);
+  analogWrite(ENB2, 128);
 }
 
 // Setup for All motors and Bluetooth module
@@ -229,9 +219,6 @@ void loop() {
 
   if (Serial.available() > 0){
     char c = Serial.read();
-    if (c != 'X') {
-      braking = false;
-    }
     LastTime = millis();
 
     switch(c){
@@ -240,15 +227,13 @@ void loop() {
       case 'R': TurnRight(); break;
       case 'L': TurnLeft();  break;
       case 'S': Stop(); break;
-      case 'I': ForwardRight(); break;
+      case 'H': ForwardRight(); break;
       case 'G': ForwardLeft(); break;
       case 'J': BackwardRight(); break;
-      case 'H': BackwardLeft(); break;
-      case '0': case '1': case '2':
-      case '3': case '4': case '5':
-      case '6': case '7': case '8':
-      case '9': case 'q':
-      Speed(c); break;
+      case 'I': BackwardLeft(); break;
+      case 'W': speed = 128; break;
+      case 'Z': speed = 90; break;
+      case 'Y': speed = 255; break;
       case 'X': Brake(); break;
       case 'V': Kick(); break;
 
@@ -256,7 +241,6 @@ void loop() {
   }
   if ((millis() - LastTime) > Safe){
     Stop();
-    braking = false;
   }
 
 }
