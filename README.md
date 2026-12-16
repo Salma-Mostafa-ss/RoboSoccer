@@ -40,6 +40,11 @@ The project includes a custom PCB designed using **KiCad** to organize the elect
 ### 3D PCB Visualization
 
 ![3D PCB Model](Image/3D-pcb-model.png)
+
+### Mechanical Design
+
+![mechanical design](Image/mechanical.png)
+
 ## 🧠 System Workflow
 
 1. The HC-05 module receives commands from a Bluetooth device.
